@@ -19,7 +19,7 @@ wire contract stay Latin; everything an analyst reads is Farsi.
 [![License: MIT](https://img.shields.io/badge/license-MIT-cyan.svg)](./LICENSE)
 [![Node](https://img.shields.io/badge/node-22.x-339933.svg)](https://nodejs.org)
 [![Code style: Prettier](https://img.shields.io/badge/code_style-Prettier-ff69b4.svg)](https://prettier.io)
-[![Tests](https://img.shields.io/badge/tests-157%20passing-brightgreen.svg)](./tests)
+[![Tests](https://img.shields.io/badge/tests-175%20passing-brightgreen.svg)](./tests)
 [![No backend](https://img.shields.io/badge/architecture-static%20%2B%20client--side-blueviolet.svg)](./docs/ARCHITECTURE.md)
 
 **No backend · no bundler · no runtime dependencies · MIT licensed**
@@ -42,9 +42,12 @@ wire contract stay Latin; everything an analyst reads is Farsi.
 > that were never fetched — switch the gateway in the settings dialog if verified
 > sources matter more than model choice.
 
-Plus: dark/light themes, a local dossier archive, copy-to-clipboard on every
-report, print styles for archiving briefings, UTC telemetry clock, toasts instead
-of `alert()`, and a responsive RTL shell with a mobile drawer.
+Plus: a **command palette** (`Ctrl/⌘ + K` — jump to any module, open settings,
+toggle the theme, copy/save a briefing, send it to the matrix, load a preset;
+matches across Arabic/Persian spellings, half-spaces and digits), dark/light
+themes, a local dossier archive, copy-to-clipboard on every report, print styles
+for archiving briefings, UTC telemetry clock, toasts instead of `alert()`, and a
+responsive RTL shell with a mobile drawer.
 
 ## Quick start
 
@@ -82,7 +85,7 @@ Then:
 | `npm run lint`    | ESLint (flat config, per-layer browser/node globals)                                                             |
 | `npm run format`  | Prettier write                                                                                                   |
 | `npm run verify`  | Static integrity: DOM ids ↔ markup, import graph, exports, bus actions, key leaks                                |
-| `npm test`        | 150 tests via the built-in Node test runner (unit + jsdom boot smoke test)                                       |
+| `npm test`        | 175 tests via the built-in Node test runner (unit + jsdom boot smoke test)                                       |
 | `npm run check`   | Everything above, in CI order                                                                                    |
 | `npm run assets`  | Re-rasterise brand PNGs from `assets/brand/*.svg` (optional dependency)                                          |
 
@@ -97,7 +100,7 @@ src/
     ├── main.js           Boot sequence
     ├── core/             dom · state · bus · sanitize · markdown · prompts ·
     │                     theme · navigation · toast · clipboard · format ·
-    │                     history · clock
+    │                     history · clock · palette
     ├── api/              errors.js (shared error type, backoff, error parsing)
     │                     openai.js (Chat Completions — Coarena and any
     │                     OpenAI-compatible gateway)
@@ -105,7 +108,7 @@ src/
     │                     provider.js (neutral request/result mapping)
     ├── services/         provider.js (gateway routing + connection test)
     │                     settings.js (provider, key, URL, model) · dossiers.js
-    ├── ui/               settings-dialog.js
+    ├── ui/               settings-dialog.js · command-palette.js
     └── modules/          briefing.js · matrix.js · visual.js · comms.js
 
 scripts/                  build · dev · serve · proxy · verify · generate-icons
